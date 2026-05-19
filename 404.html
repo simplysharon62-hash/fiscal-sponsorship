@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Model C Fiscal Sponsorship — Project Full Out, Inc.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple: #6B2FA0;
+  --gold: #C8972A;
+  --dark: #0a0a0f;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%;
+  background: var(--dark);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ── REVEAL ANIMATION ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(48px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── SECTIONS ── */
+.section {
+  width: 100%;
+  padding: 80px 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── SECTION 1: HERO ── */
+#s1 { background: radial-gradient(ellipse at center, #1a0a2e 0%, var(--dark) 70%); padding-top: 100px; padding-bottom: 100px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(107,47,160,0.3);
+  border: 1px solid rgba(107,47,160,0.5);
+  color: #c084fc;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 8px 20px;
+  border-radius: 40px;
+  margin-bottom: 36px;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 8vw, 88px);
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 24px;
+  text-align: center;
+}
+.hero-title span { color: var(--gold); }
+.hero-sub {
+  font-size: 18px;
+  color: rgba(255,255,255,0.6);
+  max-width: 580px;
+  line-height: 1.75;
+  margin-bottom: 40px;
+}
+.tags { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
+.tag {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 8px 18px;
+  border-radius: 40px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+}
+.guide-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--purple), #9333ea);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 14px 36px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--purple), var(--gold));
+  border-radius: 2px;
+  margin: 0 auto 32px;
+}
+
+/* ── LABELS & TITLES ── */
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+.section-title span { color: var(--gold); }
+.section-body {
+  font-size: 17px;
+  color: rgba(255,255,255,0.65);
+  max-width: 660px;
+  line-height: 1.8;
+}
+
+/* ── SECTION 2 ── */
+#s2 { background: linear-gradient(160deg, #0d0820, #0a0a0f); }
+
+/* ── SECTION 3: CARDS ── */
+#s3 { background: radial-gradient(ellipse at bottom left, #130a22 0%, #0a0a0f 60%); }
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 740px;
+  width: 100%;
+  margin-top: 32px;
+}
+.card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 14px;
+  padding: 28px 24px;
+  text-align: left;
+}
+.card-icon { font-size: 26px; margin-bottom: 12px; }
+.card h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; color: #fff; }
+.card p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.65; }
+
+/* ── SECTION 4: TWO COL ── */
+#s4 { background: linear-gradient(160deg, #0a0a0f, #0d1520); }
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 780px;
+  width: 100%;
+  margin-top: 32px;
+}
+.col-box { border-radius: 14px; padding: 28px 24px; text-align: left; }
+.col-box.green { background: rgba(16,185,129,0.06); border: 1px solid rgba(16,185,129,0.2); }
+.col-box.red { background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.2); }
+.col-box h3 { font-size: 14px; font-weight: 600; margin-bottom: 16px; }
+.col-box.green h3 { color: #10b981; }
+.col-box.red h3 { color: #ef4444; }
+.col-box ul { list-style: none; }
+.col-box ul li {
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  line-height: 1.5;
+}
+.col-box ul li:last-child { border: none; }
+
+/* ── SECTION 5: CONTRIBUTIONS ── */
+#s5 { background: radial-gradient(ellipse at top right, #1a0a2e 0%, #0a0a0f 60%); }
+.contrib-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 740px;
+  width: 100%;
+  margin-top: 32px;
+}
+.contrib-card { border-radius: 14px; padding: 28px 24px; text-align: left; }
+.contrib-card.purple { background: rgba(107,47,160,0.14); border: 1px solid rgba(107,47,160,0.3); }
+.contrib-card.gray { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); }
+.contrib-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 14px; color: var(--gold); }
+.contrib-card ul { list-style: none; }
+.contrib-card ul li {
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  padding: 6px 0 6px 16px;
+  position: relative;
+  line-height: 1.55;
+}
+.contrib-card ul li::before { content: '•'; position: absolute; left: 0; color: var(--gold); }
+.key-note {
+  margin-top: 20px;
+  background: rgba(200,151,42,0.08);
+  border: 1px solid rgba(200,151,42,0.28);
+  border-radius: 10px;
+  padding: 16px 20px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+  max-width: 740px;
+  width: 100%;
+  line-height: 1.65;
+  text-align: left;
+}
+
+/* ── SECTION 6: FIT ── */
+#s6 { background: linear-gradient(160deg, #0a0a0f, #0d0820); }
+.fit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 740px;
+  width: 100%;
+  margin-top: 32px;
+}
+.fit-item {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 14px;
+  padding: 24px;
+  text-align: left;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.fit-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  color: var(--purple);
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.fit-item h4 { font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #fff; }
+.fit-item p { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.55; }
+
+/* ── SECTION 7: STEPS ── */
+#s7 { background: radial-gradient(ellipse at center, #0d1520, #0a0a0f); }
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 820px;
+  width: 100%;
+  margin-top: 32px;
+}
+.step {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 14px;
+  padding: 24px 20px;
+  text-align: center;
+}
+.step-num {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: rgba(107,47,160,0.2);
+  border: 2px solid var(--purple);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--gold);
+  margin: 0 auto 12px;
+}
+.step h4 { font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #fff; }
+.step p { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.55; }
+
+/* ── SECTION 8: CTA ── */
+#s8 { background: radial-gradient(ellipse at center, #1a0a2e 0%, #0a0a0f 70%); padding-bottom: 100px; }
+.cta-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+.cta-title span { color: var(--gold); }
+.cta-sub {
+  font-size: 17px;
+  color: rgba(255,255,255,0.55);
+  max-width: 500px;
+  line-height: 1.75;
+  margin-bottom: 36px;
+}
+.cta-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--purple), #9333ea);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 18px 52px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(107,47,160,0.4); }
+.cta-note { font-size: 12px; color: rgba(255,255,255,0.28); margin-top: 16px; }
+.org-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 40px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  justify-content: center;
+}
+.org-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<!-- SECTION 1: HERO -->
+<section class="section" id="s1">
+  <div class="reveal badge">⚖️ &nbsp; Project Full Out, Inc.</div>
+  <h1 class="reveal hero-title" style="transition-delay:0.1s">Model C<br><span>Fiscal Sponsorship</span></h1>
+  <p class="reveal hero-sub" style="transition-delay:0.2s">A clear and authoritative overview of how Project Full Out operates as a fiscal sponsor for charitable programs.</p>
+  <div class="reveal tags" style="transition-delay:0.3s">
+    <span class="tag">501(c)(3) Nonprofit</span>
+    <span class="tag">Model C Structure</span>
+    <span class="tag">Fiscal Oversight</span>
+  </div>
+  <a href="https://drive.google.com/file/d/1H6JuHM14gK-K5-JZLcFOuPUaMhsAfdQU/view?usp=sharing" target="_blank" class="reveal guide-btn" style="transition-delay:0.4s">View the Full Guide →</a>
+</section>
+
+<!-- SECTION 2: ABOUT -->
+<section class="section" id="s2">
+  <div class="reveal section-label">Section 01</div>
+  <div class="reveal divider" style="transition-delay:0.1s"></div>
+  <h2 class="reveal section-title" style="transition-delay:0.15s">About <span>Project Full Out</span></h2>
+  <p class="reveal section-body" style="transition-delay:0.2s">Project Full Out, Inc. is a 501(c)(3) nonprofit based in Charlotte, NC, dedicated to making dance accessible, inclusive, and transformative through training, performance, and community programs. The organization also supports charitable initiatives through fiscal sponsorship.</p>
+</section>
+
+<!-- SECTION 3: WHAT IS -->
+<section class="section" id="s3">
+  <div class="reveal section-label">Section 02</div>
+  <div class="reveal divider" style="transition-delay:0.1s"></div>
+  <h2 class="reveal section-title" style="transition-delay:0.15s">What Is Model C <span>Fiscal Sponsorship?</span></h2>
+  <div class="card-grid">
+    <div class="reveal card" style="transition-delay:0.2s"><div class="card-icon">🏛️</div><h3>Legal Relationship</h3><p>Project Full Out serves as the fiscal sponsor and legal recipient of charitable donations and grants on behalf of an approved program.</p></div>
+    <div class="reveal card" style="transition-delay:0.3s"><div class="card-icon">🎯</div><h3>Core Function</h3><p>Allows a charitable program to pursue its mission and receive tax-deductible contributions under PFO's established 501(c)(3) status.</p></div>
+    <div class="reveal card" style="transition-delay:0.4s"><div class="card-icon">✅</div><h3>IRS Recognized</h3><p>All donations received under fiscal sponsorship are processed through Project Full Out's IRS-recognized tax-exempt status.</p></div>
+    <div class="reveal card" style="transition-delay:0.5s"><div class="card-icon">🤝</div><h3>Independent Programs</h3><p>The sponsored program operates independently while benefiting from PFO's established nonprofit infrastructure.</p></div>
+  </div>
+</section>
+
+<!-- SECTION 4: HOW IT OPERATES -->
+<section class="section" id="s4">
+  <div class="reveal section-label">Section 03</div>
+  <div class="reveal divider" style="transition-delay:0.1s"></div>
+  <h2 class="reveal section-title" style="transition-delay:0.15s">How It <span>Operates</span></h2>
+  <div class="two-col">
+    <div class="reveal col-box green" style="transition-delay:0.2s">
+      <h3>✅ Project Full Out Does</h3>
+      <ul>
+        <li>Serve as the legal recipient of monetary donations and grants</li>
+        <li>Maintain full discretion and control over funds</li>
+        <li>Hold, track, and disburse funds</li>
+        <li>Provide administrative fiscal oversight</li>
+        <li>Enter grant agreements as fiscal sponsor</li>
+      </ul>
+    </div>
+    <div class="reveal col-box red" style="transition-delay:0.3s">
+      <h3>❌ Project Full Out Does Not</h3>
+      <ul>
+        <li>Operate or manage the project</li>
+        <li>Control programming or activities</li>
+        <li>Enter operational agreements</li>
+        <li>Assume liability for project operations</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: CONTRIBUTIONS -->
+<section class="section" id="s5">
+  <div class="reveal section-label">Section 04</div>
+  <div class="reveal divider" style="transition-delay:0.1s"></div>
+  <h2 class="reveal section-title" style="transition-delay:0.15s">Types of <span>Contributions</span></h2>
+  <div class="contrib-grid">
+    <div class="reveal contrib-card purple" style="transition-delay:0.2s">
+      <h3>💰 Monetary Donations</h3>
+      <ul>
+        <li>Cash, check, or electronic contributions</li>
+        <li>Must be payable to Project Full Out, Inc.</li>
+        <li>Received, managed, and disbursed by PFO</li>
+        <li>Subject to compliance and reporting</li>
+      </ul>
+    </div>
+    <div class="reveal contrib-card gray" style="transition-delay:0.3s">
+      <h3>📦 Non-Monetary (In-Kind)</h3>
+      <ul>
+        <li>Goods or services (venue, equipment, etc.)</li>
+        <li>Not processed or handled by Project Full Out</li>
+        <li>Do not flow through PFO accounts</li>
+        <li>Outside the scope of fiscal sponsorship</li>
+      </ul>
+    </div>
+  </div>
+  <div class="reveal key-note" style="transition-delay:0.4s"><strong style="color:var(--gold)">Key Distinction:</strong> Monetary donations are handled by Project Full Out, Inc. Non-monetary contributions are handled outside of Project Full Out.</div>
+</section>
+
+<!-- SECTION 6: WHEN IT FITS -->
+<section class="section" id="s6">
+  <div class="reveal section-label">Section 05</div>
+  <div class="reveal divider" style="transition-delay:0.1s"></div>
+  <h2 class="reveal section-title" style="transition-delay:0.15s">When Model C <span>May Be a Fit</span></h2>
+  <div class="fit-grid">
+    <div class="reveal fit-item" style="transition-delay:0.2s"><div class="fit-num">01</div><div><h4>Testing a New Charitable Idea</h4><p>Operate under an established 501(c)(3) while validating your concept.</p></div></div>
+    <div class="reveal fit-item" style="transition-delay:0.3s"><div class="fit-num">02</div><div><h4>Hosting an Event or Initiative</h4><p>A practical structure for receiving tax-deductible contributions for time-limited projects.</p></div></div>
+    <div class="reveal fit-item" style="transition-delay:0.4s"><div class="fit-num">03</div><div><h4>Seeking Funding Before Forming a Nonprofit</h4><p>Use fiscal sponsorship as a bridge while establishing your own status.</p></div></div>
+    <div class="reveal fit-item" style="transition-delay:0.5s"><div class="fit-num">04</div><div><h4>Programs Aligned with PFO's Mission</h4><p>Charitable work in the arts, access, or community well-being.</p></div></div>
+  </div>
+</section>
+
+<!-- SECTION 7: PROCESS -->
+<section class="section" id="s7">
+  <div class="reveal section-label">Section 06</div>
+  <div class="reveal divider" style="transition-delay:0.1s"></div>
+  <h2 class="reveal section-title" style="transition-delay:0.15s">The Application <span>Process</span></h2>
+  <div class="steps">
+    <div class="reveal step" style="transition-delay:0.2s"><div class="step-num">01</div><h4>Review the Guide</h4><p>Read and understand how Model C fiscal sponsorship operates at PFO.</p></div>
+    <div class="reveal step" style="transition-delay:0.25s"><div class="step-num">02</div><h4>Confirm Eligibility</h4><p>Your program must serve a charitable purpose and be a separate legal entity.</p></div>
+    <div class="reveal step" style="transition-delay:0.3s"><div class="step-num">03</div><h4>Submit Application</h4><p>Complete PFO's official sponsorship application form.</p></div>
+    <div class="reveal step" style="transition-delay:0.35s"><div class="step-num">04</div><h4>Application Review</h4><p>PFO reviews for mission alignment and eligibility.</p></div>
+    <div class="reveal step" style="transition-delay:0.4s"><div class="step-num">05</div><h4>Execute Agreement</h4><p>If approved, PFO provides a Fiscal Sponsorship Agreement.</p></div>
+    <div class="reveal step" style="transition-delay:0.45s"><div class="step-num">06</div><h4>Operate</h4><p>The sponsored program operates independently under the agreement.</p></div>
+  </div>
+</section>
+
+<!-- SECTION 8: CTA -->
+<section class="section" id="s8">
+  <h2 class="reveal cta-title">Ready to <span>Get Started?</span></h2>
+  <p class="reveal cta-sub" style="transition-delay:0.1s">Download the complete Model C Fiscal Sponsorship Overview & Operations Guide to learn more about working with Project Full Out.</p>
+  <a href="https://drive.google.com/file/d/1H6JuHM14gK-K5-JZLcFOuPUaMhsAfdQU/view?usp=sharing" target="_blank" class="reveal cta-btn" style="transition-delay:0.2s">View the Full Guide →</a>
+  <p class="reveal cta-note" style="transition-delay:0.3s">All programs must apply and are subject to review and approval by Project Full Out, Inc.</p>
+  <div class="reveal org-badge" style="transition-delay:0.4s">
+    <div class="org-dot"></div>
+    <span>© 2025–2026 Project Full Out, Inc. · 501(c)(3) Nonprofit · Charlotte, NC</span>
+    <div class="org-dot"></div>
+  </div>
+</section>
+
+<script>
+// Scroll reveal
+function reveal() {
+  document.querySelectorAll('.reveal').forEach(function(el) {
+    var rect = el.getBoundingClientRect();
+    if (rect.top < (window.innerHeight || document.documentElement.clientHeight) - 60) {
+      el.classList.add('visible');
+    }
+  });
+}
+
+// Run on scroll and on load
+window.addEventListener('scroll', reveal, { passive: true });
+document.addEventListener('DOMContentLoaded', reveal);
+window.addEventListener('load', reveal);
+
+// Open all links in new tab
+document.addEventListener('click', function(e) {
+  var a = e.target.closest('a');
+  if (a && a.href) {
+    e.preventDefault();
+    window.open(a.href, '_blank');
+  }
+});
+</script>
+</body>
+</html>
